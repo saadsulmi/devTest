@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For You ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    overflow: hidden;
+    cursor: url('https://cur.cursors-4u.net/nature/nat-10/nat973.cur'), auto;
+  }
+
+  .container {
+    text-align: center;
+    z-index: 2;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(26px, 6vw, 42px);
+    color: #2d2d2d;
+    letter-spacing: 1px;
+    animation: float 3s ease-in-out infinite;
+    margin-bottom: 10px;
+  }
+
+  button {
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-top: 20px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    font-size: clamp(14px, 4vw, 16px);
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  .card {
+    display: none;
+    backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.35);
+    padding: clamp(20px, 5vw, 40px);
+    border-radius: 30px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 1.5s ease;
+  }
+
+  p {
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(15px, 4vw, 18px);
+    color: #444;
+    line-height: 1.8;
+  }
+
+  /* Floating animation */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(40px);}
+    to { opacity: 1; transform: translateY(0);}
+  }
+
+  /* HEARTS */
+  .heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+    color: rgba(255, 105, 180, 0.8);
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh);
+    }
+  }
+</style>
+</head>
+
+<body>
+
+  <!-- MUSIC -->
+  <audio id="bg-music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- FIRST SCREEN -->
+  <div class="container" id="startScreen">
+    <h1>Hi there, my wife 💖</h1>
+    <button onclick="showMessage()">Click me ✨</button>
+  </div>
+
+  <!-- SECOND SCREEN -->
+  <div class="card" id="messageCard">
+    <h1>Hey jasuttaaa 🌸</h1>
+    <p>
+      Just wanted to remind you of something… 💫<br><br>
+
+      No matter how tough life gets,<br>
+      no matter how heavy your heart feels…<br><br>
+
+      You’re never alone.<br><br>
+
+      Because your <b>Sulu</b> is always here for you 💖<br><br>
+
+      Through every storm, every tear,<br>
+      every little moment in between…<br><br>
+
+      I’ll stand by you. Always. 🌙✨<br><br>
+      I Love you so so sooo much 💖💖
+    </p>
+  </div>
+
+  <script>
+    function showMessage() {
+      document.getElementById("startScreen").style.display = "none";
+      document.getElementById("messageCard").style.display = "block";
+
+      document.getElementById("bg-music").play();
+    }
+
+    // HEART RAIN
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+      heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
